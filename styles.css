@@ -1,0 +1,175 @@
+:root {
+  --bg: #FFF4E6;
+  --card: #FFFFFF;
+  --ink: #3A2E25;
+  --muted: #8C7B6B;
+  --line: #F0E1CF;
+  --track: #F6EADB;
+  --accent: #E8893A;
+  --accent-ink: #FFFFFF;
+  --error: #C8432F;
+  --shadow: 0 6px 20px rgba(120, 80, 40, 0.10);
+  color-scheme: light dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #1E1915;
+    --card: #2A231D;
+    --ink: #F5EBDD;
+    --muted: #B3A391;
+    --line: #3B3129;
+    --track: #3A3028;
+    --accent: #F0A057;
+    --accent-ink: #231A12;
+    --error: #FF8A75;
+    --shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+  }
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Rounded", "Segoe UI", Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+}
+
+#app {
+  max-width: 520px;
+  margin: 0 auto;
+  padding: calc(env(safe-area-inset-top) + 12px) 18px calc(env(safe-area-inset-bottom) + 24px);
+}
+
+h1 { font-size: 28px; margin: 0; letter-spacing: -0.5px; }
+h2 { font-size: 22px; margin: 0 0 14px; }
+
+button { font: inherit; cursor: pointer; }
+button:disabled { cursor: default; opacity: 0.55; }
+
+.primary, .secondary {
+  width: 100%;
+  border: 0;
+  border-radius: 14px;
+  padding: 14px 16px;
+  font-size: 17px;
+  font-weight: 600;
+}
+.primary { background: var(--accent); color: var(--accent-ink); }
+.secondary { background: var(--track); color: var(--ink); }
+.primary.done:disabled { opacity: 1; background: #DDF2E3; color: #2E7D4F; }
+@media (prefers-color-scheme: dark) { .primary.done:disabled { background: #22402E; color: #9BE0B4; } }
+.compose .tiny { margin: -4px 0 0; }
+
+input[type="text"] {
+  width: 100%;
+  font: inherit;
+  font-size: 16px; /* verhindert Zoom auf iPhone */
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: var(--card);
+  color: var(--ink);
+}
+
+.small-label { font-size: 14px; color: var(--muted); margin: 0 0 6px; display: block; }
+.tiny { font-size: 12px; color: var(--muted); text-align: center; margin: 14px 0 0; word-break: break-all; }
+.hint, .notice { font-size: 14px; color: var(--muted); text-align: center; }
+.notice { margin: 4px 0 0; }
+.error { color: var(--error); font-size: 14px; text-align: center; min-height: 1em; margin: 10px 0 0; }
+.status { color: var(--muted); font-size: 14px; text-align: center; min-height: 1.3em; margin: 8px 0 0; }
+
+/* ─── Kopf ─── */
+.top { display: flex; align-items: center; justify-content: space-between; padding: 6px 0 10px; }
+.icon-btn { background: none; border: 0; font-size: 24px; padding: 6px; line-height: 1; }
+
+/* ─── Empfehlung ─── */
+.rec {
+  display: flex; gap: 12px; align-items: center;
+  background: var(--card); border-radius: 18px; padding: 14px 16px;
+  box-shadow: var(--shadow); margin: 8px 0 16px;
+}
+.rec-icon { font-size: 30px; }
+.rec-text { margin: 0; font-size: 16px; line-height: 1.35; font-weight: 500; }
+
+/* ─── Hebel ─── */
+.levers { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+
+.person {
+  background: var(--card); border-radius: 22px; padding: 14px 10px 16px;
+  box-shadow: var(--shadow); text-align: center;
+  border: 2px solid transparent; transition: border-color .3s;
+}
+.person.supporter { border-color: var(--accent); }
+.avatar { font-size: 36px; line-height: 1.1; }
+.name { font-weight: 700; font-size: 18px; margin: 2px 0 10px; }
+.name small { font-weight: 400; color: var(--muted); font-size: 13px; }
+
+.lever {
+  position: relative;
+  width: 74px; height: clamp(160px, 26vh, 230px); margin: 0 auto;
+  background: var(--track); border-radius: 22px;
+  overflow: visible; touch-action: none; user-select: none; -webkit-user-select: none;
+}
+.fill {
+  position: absolute; left: 0; right: 0; bottom: 0;
+  border-radius: 22px; transition: height .25s ease, background .25s ease;
+}
+.knob {
+  position: absolute; left: -8px; right: -8px; height: 14px;
+  background: var(--card); border-radius: 8px;
+  box-shadow: 0 2px 6px rgba(0,0,0,.25);
+  transition: bottom .25s ease;
+}
+.lever.active .fill, .lever.active .knob { transition: none; }
+.empty { position: absolute; inset: 0; display: none; align-items: center; justify-content: center; font-size: 34px; color: var(--muted); }
+.person.unset .empty { display: flex; }
+.person.unset .knob { display: none; }
+.person:not(.mine) .lever { cursor: default; }
+.mine .lever { cursor: grab; }
+.mine .lever:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+
+.pct { font-size: 26px; font-weight: 800; margin-top: 10px; font-variant-numeric: tabular-nums; }
+.word { font-size: 14px; color: var(--muted); min-height: 1.2em; }
+.when { font-size: 12px; color: var(--muted); margin-top: 4px; }
+.pnote { font-size: 14px; margin-top: 8px; font-style: italic; overflow-wrap: anywhere; }
+
+/* ─── Teilen ─── */
+.compose { margin-top: 18px; display: grid; gap: 10px; }
+.compose .small-label { margin: 0; }
+
+/* ─── Push-Karte ─── */
+.card { background: var(--card); border-radius: 18px; padding: 14px 16px; box-shadow: var(--shadow); margin-top: 18px; }
+.card p { margin: 0 0 10px; font-size: 15px; line-height: 1.4; }
+.card p:last-child { margin-bottom: 0; }
+
+/* ─── Einrichtung ─── */
+.setup { text-align: center; padding-top: 8vh; display: grid; gap: 14px; }
+.hero { font-size: 56px; }
+.hero span { font-size: 30px; vertical-align: middle; margin: 0 6px; }
+.lead { font-size: 18px; margin: 6px 0 0; }
+.field { display: grid; gap: 6px; text-align: left; font-size: 14px; color: var(--muted); }
+
+.who { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.who-btn {
+  display: flex; flex-direction: column; align-items: center; gap: 4px;
+  background: var(--card); color: var(--ink); border: 2px solid var(--line);
+  border-radius: 18px; padding: 16px 8px; font-size: 18px; font-weight: 600;
+  box-shadow: var(--shadow); cursor: pointer;
+}
+.who-btn.selected, .who-btn:has(input:checked) { border-color: var(--accent); }
+.who-btn input { position: absolute; opacity: 0; pointer-events: none; }
+.who-emoji { font-size: 44px; }
+.who.small .who-emoji { font-size: 32px; }
+
+/* ─── Dialog ─── */
+dialog {
+  border: 0; border-radius: 22px; padding: 22px 18px 18px;
+  width: min(92vw, 440px); background: var(--bg); color: var(--ink);
+}
+dialog::backdrop { background: rgba(30, 20, 10, 0.45); }
+dialog form { display: grid; gap: 12px; }
+.dialog-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 4px; }
