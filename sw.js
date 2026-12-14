@@ -1,8 +1,8 @@
 // Service Worker: Offline-Cache + Push-Benachrichtigungen
-const CACHE = 'energie-v1';
+const CACHE = 'energie-v2';
 const ASSETS = [
   './', './index.html', './styles.css', './app.js', './config.js', './manifest.webmanifest',
-  './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png'
+  './icons/icon-192.png', './icons/icon-512.png', './icons/icon-maskable-512.png', './icons/apple-touch-icon.png'
 ];
 
 self.addEventListener('install', (event) => {

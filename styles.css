@@ -14,12 +14,12 @@
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: #1E1915;
-    --card: #2A231D;
-    --ink: #F5EBDD;
-    --muted: #B3A391;
-    --line: #3B3129;
-    --track: #3A3028;
+    --bg: #33251B;
+    --card: #47362A;
+    --ink: #F7ECDD;
+    --muted: #C4AE97;
+    --line: #5A4434;
+    --track: #57412F;
     --accent: #F0A057;
     --accent-ink: #231A12;
     --error: #FF8A75;
