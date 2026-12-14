@@ -29,17 +29,25 @@
 
 * { box-sizing: border-box; }
 
+/* Hintergrund fest (ohne Variable) setzen: Safari zeichnet sonst beim Laden teils Schwarz */
 html, body {
   margin: 0;
-  background: var(--bg);
+  min-height: 100%;
+  background-color: #FFF4E6;
   color: var(--ink);
   font-family: -apple-system, BlinkMacSystemFont, "SF Pro Rounded", "Segoe UI", Roboto, sans-serif;
   -webkit-font-smoothing: antialiased;
   -webkit-tap-highlight-color: transparent;
 }
 
+@media (prefers-color-scheme: dark) {
+  html, body { background-color: #33251B; }
+}
+
 #app {
   max-width: 520px;
+  min-height: 100vh;
+  min-height: 100dvh;
   margin: 0 auto;
   padding: calc(env(safe-area-inset-top) + 12px) 18px calc(env(safe-area-inset-bottom) + 24px);
 }
