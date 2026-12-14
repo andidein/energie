@@ -63,6 +63,8 @@ button:disabled { cursor: default; opacity: 0.55; }
 .primary.done:disabled { opacity: 1; background: #DDF2E3; color: #2E7D4F; }
 @media (prefers-color-scheme: dark) { .primary.done:disabled { background: #22402E; color: #9BE0B4; } }
 .compose .tiny { margin: -4px 0 0; }
+.set-status { font-size: 14px; line-height: 1.4; margin: 0; padding: 10px 12px; border-radius: 12px; background: var(--card); overflow-wrap: anywhere; }
+.set-status:empty { display: none; }
 
 input[type="text"] {
   width: 100%;

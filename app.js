@@ -219,18 +219,55 @@ async function enablePush() {
     S.pushState = 'on';
     flash('Benachrichtigungen aktiv 🔔');
   } catch (e) {
-    showError('Benachrichtigungen konnten nicht aktiviert werden: ' + e.message);
+    const msg = 'Benachrichtigungen konnten nicht aktiviert werden: ' + e.message;
+    showError(msg);
+    update();
+    return msg;
   }
   update();
+  return null;
+}
+
+const PUSH_STATE_TEXT = {
+  install: 'Die App wurde nicht über das Symbol am Home-Bildschirm geöffnet.',
+  unsupported: 'Dieses Gerät unterstützt keine Benachrichtigungen (iOS 16.4 oder neuer nötig).',
+  denied: 'Benachrichtigungen sind blockiert: iPhone-Einstellungen → Mitteilungen → Energie.',
+  off: 'Benachrichtigungen sind auf diesem Gerät noch nicht aktiviert.',
+  on: 'Benachrichtigungen sind auf diesem Gerät aktiv ✓',
+  demo: 'Demo-Modus – keine Benachrichtigungen.',
+  unknown: 'Status wird geprüft…'
+};
+
+function setStatus(msg) {
+  const el = $('#set-status');
+  if (el) el.textContent = msg;
 }
 
 async function testPush() {
+  if (S.pushState !== 'on') {
+    setStatus(PUSH_STATE_TEXT[S.pushState] + ' Tippe zuerst auf „Benachrichtigungen (neu) aktivieren“.');
+    return;
+  }
+  setStatus('Sende Test…');
   try {
     const r = await api('/api/test-push', { person: S.me });
-    flash(r.sent > 0 ? 'Test gesendet – kommt gleich an 🔔' : 'Kein Gerät für dich registriert.');
+    const list = r.results || [];
+    if (!list.length) {
+      setStatus(`Für ${PEOPLE[S.me].name} ist auf dem Server kein Gerät registriert. Bitte „Benachrichtigungen (neu) aktivieren“ tippen.`);
+    } else if (r.sent > 0) {
+      setStatus(`Gesendet ✓ – Apple hat die Nachricht angenommen (${r.sent}/${list.length} Geräte). Kommt nichts an: Fokus / „Nicht stören“ prüfen und das iPhone kurz sperren.`);
+    } else {
+      setStatus('Apple hat abgelehnt: ' + list.map((x) => `${x.status || ''} ${x.reason || x.error || ''}`.trim()).join(' | '));
+    }
   } catch (e) {
-    showError(e.message);
+    setStatus('Fehler: ' + e.message);
   }
+}
+
+async function reenablePush() {
+  setStatus('Aktiviere…');
+  const err = await enablePush();
+  setStatus(err || PUSH_STATE_TEXT[S.pushState] || '');
 }
 
 /* ───────────────────────── Oberfläche ───────────────────────── */
@@ -471,7 +508,9 @@ function settingsDialog() {
         <label class="field">Haushalts-Code
           <input id="set-code" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" value="${esc(S.code)}">
         </label>
-        <button id="btn-test" class="secondary" type="button">🔔 Test-Benachrichtigung an mich</button>`}
+        <button id="btn-test" class="secondary" type="button">🔔 Test-Benachrichtigung an mich</button>
+        <button id="btn-repush" class="secondary" type="button">Benachrichtigungen (neu) aktivieren</button>
+        <p id="set-status" class="set-status"></p>`}
         <p class="tiny">${DEMO ? 'Demo-Modus' : 'Verbunden mit ' + esc(API.replace(/^https?:\/\//, ''))}</p>
         <div class="dialog-actions">
           <button value="cancel" class="secondary" type="submit">Abbrechen</button>
@@ -484,10 +523,13 @@ function settingsDialog() {
 function openSettings() {
   const dlg = $('#settings');
   const t = $('#btn-test');
-  if (t) {
-    t.disabled = S.pushState !== 'on';
-    t.onclick = testPush;
+  if (t) t.onclick = testPush;
+  const rp = $('#btn-repush');
+  if (rp) {
+    rp.onclick = reenablePush;
+    rp.hidden = ['install', 'unsupported', 'demo'].includes(S.pushState);
   }
+  setStatus(PUSH_STATE_TEXT[S.pushState] || '');
   dlg.onclose = () => {
     if (dlg.returnValue !== 'save') return renderMain();
     const who = dlg.querySelector('input[name="who"]:checked').value;
