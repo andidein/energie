@@ -231,7 +231,7 @@ async function enablePush() {
 const PUSH_STATE_TEXT = {
   install: 'Die App wurde nicht über das Symbol am Home-Bildschirm geöffnet.',
   unsupported: 'Dieses Gerät unterstützt keine Benachrichtigungen (iOS 16.4 oder neuer nötig).',
-  denied: 'Benachrichtigungen sind blockiert: iPhone-Einstellungen → Mitteilungen → Energie.',
+  denied: 'Benachrichtigungen sind blockiert: iPhone-Einstellungen → Mitteilungen → Energy.',
   off: 'Benachrichtigungen sind auf diesem Gerät noch nicht aktiviert.',
   on: 'Benachrichtigungen sind auf diesem Gerät aktiv ✓',
   demo: 'Demo-Modus – keine Benachrichtigungen.',
@@ -283,7 +283,7 @@ function renderSetup() {
   app.innerHTML = `
     <section class="setup">
       <div class="hero">🐹<span>⚡</span>🐵</div>
-      <h1>Energie</h1>
+      <h1>Energy</h1>
       <p class="lead">Wer bist du?</p>
       <div class="who">
         ${ORDER.map((id) => `
@@ -354,7 +354,7 @@ function renderMain() {
   const own = todayEntry(S.me);
   $('#app').innerHTML = `
     <header class="top">
-      <h1>Energie</h1>
+      <h1>Energy</h1>
       <button id="btn-settings" class="icon-btn" type="button" aria-label="Einstellungen">⚙️</button>
     </header>
     ${DEMO ? '<p class="notice">Demo-Modus – noch kein Server verbunden.</p>' : ''}
@@ -478,7 +478,7 @@ function renderPushCard() {
   const partner = PEOPLE[PEOPLE[S.me].partner];
   const html = {
     install: `<p>📲 <b>Für Benachrichtigungen:</b> In Safari unten auf <b>Teilen</b> (□↑) tippen → <b>„Zum Home-Bildschirm“</b>. Dann die App über das neue Symbol öffnen.</p>`,
-    denied: `<p>🔕 Benachrichtigungen sind blockiert. Du kannst sie in den iPhone-<b>Einstellungen → Mitteilungen → Energie</b> wieder erlauben.</p>`,
+    denied: `<p>🔕 Benachrichtigungen sind blockiert. Du kannst sie in den iPhone-<b>Einstellungen → Mitteilungen → Energy</b> wieder erlauben.</p>`,
     off: `<p>🔔 Bekomme Bescheid, wenn ${partner.emoji} ${partner.name} etwas teilt.</p><button id="btn-push" class="secondary" type="button">Benachrichtigungen aktivieren</button>`
   }[S.pushState];
   card.hidden = !html;
